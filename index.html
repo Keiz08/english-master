@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Master</title>
+<meta name="theme-color" content="#064a73">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+html,body{margin:0;height:100%;background:#064a73;color:#fff;font:16px/1.5 system-ui,sans-serif}
+iframe{display:block;border:0;width:100%;height:100vh;height:100dvh;background:#e8f5fb}
+p{padding:24px}
+</style>
+</head>
+<body>
+<script>
+// DÁN link web của bạn (kết thúc bằng /exec) vào giữa hai dấu nháy
+const APP_URL = 'https://script.google.com/macros/s/AKfycbxd2ZsVt0j9ArY49o3o7Z77CjdCUrlY_ypM1Mq8oMZhWd7cqAnzSvdFx-Aw99a1SFhhbw/exec';
+
+if (/^https:\/\/script\.google\.com\/.+\/exec$/.test(APP_URL)) {
+  const f = document.createElement('iframe');
+  f.allow = 'microphone; autoplay; clipboard-write';
+  f.title = 'English Master';
+  f.src = APP_URL;
+  document.body.append(f);
+} else {
+  document.body.innerHTML = '<p>Chưa dán đúng link /exec vào file index.html.</p>';
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
